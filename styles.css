@@ -13,6 +13,9 @@ header {
     padding: 20px;
     text-align: center;
     border-bottom: 1px solid #ccc;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
 }
 nav ul {
     list-style-type: none;
@@ -26,17 +29,18 @@ nav ul li {
 nav ul li a {
     text-decoration: none;
     color: #0c08ee;
+    transition: color 0.3s;
+}
+nav ul li a:hover {
+    color: #007bff;
 }
 main {
     max-width: 1000px;
     margin: 40px auto;
     padding: 20px;
-    display: flex;
-    justify-content: space-between;
+    animation: fadeIn 1s;
 }
 section {
-    flex: 1;
-    margin-right: 20px;
 }
 section:last-child {
     margin-right: 0;
@@ -85,4 +89,25 @@ footer {
     opacity: 0;
     transform: translateX(-100%);
     transition: opacity 0.5s, transform 0.5s;
+}
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+.certificate-gallery {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 50px;
+}
+.certificate-item {
+    text-align: center;
+    width: 340px;
+    transition: transform 0.3s;
+}
+.certificate-item:hover {
+    transform: scale(1.05);
 }
